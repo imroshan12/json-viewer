@@ -107,3 +107,7 @@ This publishes `public/` to the project named in `.firebaserc`. To deploy to a p
 ├── firebase.json        hosting, security headers and local port
 └── .firebaserc          Firebase project ID
 ```
+
+## Author
+
+Developed by [imroshan12](https://github.com/imroshan12).

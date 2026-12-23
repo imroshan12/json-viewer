@@ -42,6 +42,9 @@ nav a { color: #fff; text-decoration: none; font-weight: 500; padding: 0 16px; d
 nav a:hover { background: #ffffff1a }
 nav a[aria-current] { border-color: #fff; background: #ffffff24 }
 header :focus-visible { outline-color: #fff; outline-offset: -3px }
+.by { color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; text-underline-offset: 3px; padding: 8px 0 }
+.by span { font-weight: 400; display: inline-block; margin-right: 1px }
+.by:hover { text-decoration-thickness: 2px }
 #help { background: none; border: 1px solid #ffffff80; color: #fff }
 
 button, select, .pick input { height: var(--h); border: 1px solid var(--rule); background: var(--bg); border-radius: 5px; padding: 0 9px; cursor: pointer; white-space: nowrap; font-size: 13px }
@@ -245,6 +248,8 @@ dialog dd { margin: 0 }
   header { flex-wrap: wrap; padding: 8px 16px 0; gap: 0 8px }
   h1 { font-size: 20px; padding-block: 6px }
   h1 span { display: none }
+  .by span { display: none }
+  .by::before { content: "By "; font-weight: 400 }
   header i { flex: 1 }
   nav { order: 9; width: 100%; margin-inline: -16px; width: calc(100% + 32px) }
   nav a { flex: 1; justify-content: center; min-height: 44px }
