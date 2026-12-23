@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JSON viewer and compare</title>
+<meta name="claude:search" content="A JSON viewer, editor, formatter and compare (diff) tool. Paste JSON to get a collapsible tree where any object, list or value at any depth can be selected and copied as valid JSON. Also searches with JSONPath, repairs broken JSON, shows tables, converts to YAML, CSV, XML and TypeScript, and compares two documents side by side with merging and JSON Patch. White workspace with a teal header.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>JSON viewer <span>and compare</span></h1>
+  <nav aria-label="Mode"><a href="#viewer" id="to-viewer">Viewer</a><a href="#compare" id="to-compare">Compare</a></nav>
+  <i></i>
+  <button id="help" type="button">Shortcuts</button>
+  <claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share>
+</header>
+
+<main id="viewer" data-show="b">
+  <div class="phone" role="group" aria-label="Pane"><button type="button" data-pane="a">Text</button><button type="button" data-pane="b">Tree</button></div>
+  <section class="pane a" id="pv" aria-label="JSON text"></section>
+  <div class="split" id="split-v" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize panes"></div>
+  <section class="pane b" aria-label="Structure">
+    <div class="bar">
+      <div class="seg" id="views" role="group" aria-label="View"><button type="button" data-view="tree">Tree</button><button type="button" data-view="table">Table</button><button type="button" data-view="convert">Convert</button></div>
+      <div class="find" id="find">
+        <input id="q" type="search" placeholder="Search, or a path like $..price" aria-label="Search text or JSONPath" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <output id="q-n" for="q"></output>
+        <button type="button" id="q-prev" class="ic" data-ic="up" title="Previous match (Shift Enter)"></button>
+        <button type="button" id="q-next" class="ic" data-ic="down" title="Next match (Enter)"></button>
+        <button type="button" id="q-more" class="ic" data-ic="tune" title="Search options"></button>
+      </div>
+      <button type="button" id="open-all" class="ic" data-ic="expand" title="Expand all (number keys 1 to 9 open that many levels)"></button>
+      <button type="button" id="shut-all" class="ic" data-ic="collapse" title="Collapse all"></button>
+    </div>
+    <div id="notice" class="notice" hidden></div>
+    <div class="stage" id="v-tree"><div class="list" id="tree" role="tree" tabindex="0" aria-label="JSON tree" aria-multiselectable="true"></div><div class="fab" id="fab" hidden></div><div class="blank" id="v-blank" hidden></div></div>
+    <div class="stage" id="v-table" hidden></div>
+    <div class="stage" id="v-convert" hidden></div>
+    <div class="foot"><div class="crumbs" id="crumbs" aria-label="Path to the selection"></div><span id="info"></span><button type="button" id="copy-path">Copy path</button><button type="button" id="copy-sel" class="go">Copy</button></div>
+  </section>
+</main>
+
+<main id="compare" data-show="c" hidden>
+  <div class="phone" role="group" aria-label="Pane"><button type="button" data-pane="a">Left</button><button type="button" data-pane="b">Right</button><button type="button" data-pane="c">Differences</button></div>
+  <div class="inputs">
+    <section class="pane a" id="pa" aria-label="Left JSON"></section>
+    <div class="split" id="split-c" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize left and right"></div>
+    <section class="pane b" id="pb" aria-label="Right JSON"></section>
+  </div>
+  <div class="split flat" id="split-h" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="Resize inputs and differences"></div>
+  <section class="pane c" aria-label="Differences">
+    <div class="bar">
+      <div class="chips" id="counts"></div>
+      <div class="hop"><button type="button" id="d-prev" class="ic" data-ic="up" title="Previous difference (P)"></button><output id="d-n"></output><button type="button" id="d-next" class="ic" data-ic="down" title="Next difference (N)"></button></div>
+      <i></i>
+      <label class="pick">Lists <select id="o-arrays"><option value="align">Line up similar items</option><option value="index">Match by position</option><option value="key">Match by key</option><option value="any">Ignore order</option></select></label>
+      <label class="pick" id="o-key-box" hidden>Key <input id="o-key" size="6" spellcheck="false" autocapitalize="off" autocomplete="off"></label>
+      <button type="button" id="d-opts" aria-haspopup="menu">Options</button>
+      <button type="button" id="d-export" aria-haspopup="menu">Export</button>
+      <button type="button" id="d-swap" class="ic" data-ic="swap" title="Swap left and right"></button>
+      <button type="button" id="d-inputs" class="wide"></button>
+    </div>
+    <div class="stage"><div class="list" id="diff" tabindex="0" role="tree" aria-label="Differences"></div><div class="fab" id="dfab" hidden></div><div class="blank" id="d-blank" hidden></div></div>
+    <div class="detail" id="detail" hidden></div>
+  </section>
+</main>
+
+<div id="menu" class="menu" role="menu" hidden></div>
+<dialog id="ask"><form method="dialog"></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="file" accept=".json,.jsonl,.ndjson,.geojson,.json5,.jsonc,.txt,.log,application/json,text/plain" hidden>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

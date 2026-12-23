@@ -1,0 +1,40 @@
+# Firebase: deploy cache and emulator output.
+# .firebaserc and firebase.json are meant to be committed.
+.firebase/
+firebase-debug*.log
+firestore-debug.log
+ui-debug.log
+emulator-data/
+
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*service-account*.json
+*serviceAccount*.json
+*firebase-adminsdk*.json
+
+# Dependencies and test output
+node_modules/
+coverage/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+*~
+
+# macOS and Windows
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Editors and personal tool settings
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.claude/settings.local.json
